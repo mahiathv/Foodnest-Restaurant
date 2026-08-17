@@ -1,0 +1,220 @@
+/* ==========================================================
+   Foodnest design tokens
+   Palette: pine green (brand), brass gold (accent), warm
+   paper cream (surface), charcoal ink (text) — a bistro
+   chalkboard-menu feel rather than a generic SaaS look.
+   ========================================================== */
+
+:root {
+  --fn-pine: #1f3325;
+  --fn-pine-dark: #142219;
+  --fn-gold: #c9982f;
+  --fn-gold-light: #e4c976;
+  --fn-paper: #f6f1e4;
+  --fn-paper-dark: #ece3cd;
+  --fn-ink: #2a2420;
+  --fn-ink-soft: #5c5348;
+  --fn-steel: #3e6b89;
+  --fn-brick: #a23b3b;
+  --fn-white: #fffdf8;
+
+  --fn-font-display: "Fraunces", Georgia, serif;
+  --fn-font-body: "Inter", system-ui, sans-serif;
+
+  --fn-radius: 10px;
+  --fn-shadow: 0 6px 18px rgba(31, 51, 37, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--fn-paper);
+  color: var(--fn-ink);
+  font-family: var(--fn-font-body);
+}
+
+h1, h2, h3, h4, .fn-display {
+  font-family: var(--fn-font-display);
+  color: var(--fn-pine);
+  font-weight: 600;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ---------- Navbar ---------- */
+.fn-navbar {
+  background: var(--fn-pine);
+  padding: 0.85rem 0;
+  box-shadow: var(--fn-shadow);
+}
+
+.fn-navbar .fn-brand {
+  font-family: var(--fn-font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--fn-gold-light);
+  letter-spacing: 0.02em;
+}
+
+.fn-navbar .nav-link {
+  color: var(--fn-white) !important;
+  font-weight: 500;
+  margin-left: 0.5rem;
+}
+
+.fn-navbar .nav-link:hover {
+  color: var(--fn-gold-light) !important;
+}
+
+.fn-navbar .fn-cart-badge {
+  background: var(--fn-gold);
+  color: var(--fn-pine-dark);
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 0.1rem 0.5rem;
+  font-size: 0.75rem;
+  margin-left: 0.35rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn-fn-primary {
+  background: var(--fn-pine);
+  border: none;
+  color: var(--fn-white);
+  font-weight: 600;
+  border-radius: var(--fn-radius);
+}
+.btn-fn-primary:hover {
+  background: var(--fn-pine-dark);
+  color: var(--fn-white);
+}
+
+.btn-fn-gold {
+  background: var(--fn-gold);
+  border: none;
+  color: var(--fn-pine-dark);
+  font-weight: 700;
+  border-radius: var(--fn-radius);
+}
+.btn-fn-gold:hover {
+  background: var(--fn-gold-light);
+  color: var(--fn-pine-dark);
+}
+
+/* ---------- Cards / surfaces ---------- */
+.fn-card {
+  background: var(--fn-white);
+  border: 1px solid var(--fn-paper-dark);
+  border-radius: var(--fn-radius);
+  box-shadow: var(--fn-shadow);
+}
+
+.fn-menu-card {
+  background: var(--fn-white);
+  border: 1px solid var(--fn-paper-dark);
+  border-radius: var(--fn-radius);
+  overflow: hidden;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  height: 100%;
+}
+.fn-menu-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--fn-shadow);
+}
+.fn-menu-thumb {
+  height: 140px;
+  background: linear-gradient(135deg, var(--fn-pine) 0%, var(--fn-steel) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fn-gold-light);
+  font-family: var(--fn-font-display);
+  font-size: 1.1rem;
+}
+.fn-price-tag {
+  color: var(--fn-pine);
+  font-weight: 700;
+  font-family: var(--fn-font-display);
+}
+
+/* ---------- Status badge ---------- */
+.fn-status {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.fn-status-pending { background: #f4e3bd; color: #8a6413; }
+.fn-status-preparing { background: #d9e8f2; color: var(--fn-steel); }
+.fn-status-delivered { background: #dcead9; color: var(--fn-pine); }
+.fn-status-cancelled { background: #f2d9d9; color: var(--fn-brick); }
+
+/* ---------- Order ticket (signature element) ---------- */
+.fn-ticket {
+  background: var(--fn-white);
+  border-radius: var(--fn-radius);
+  box-shadow: var(--fn-shadow);
+  position: relative;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 2px dashed var(--fn-paper-dark);
+}
+.fn-ticket::before,
+.fn-ticket::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  width: 20px;
+  height: 20px;
+  background: var(--fn-paper);
+  border-radius: 50%;
+}
+.fn-ticket::before { left: -10px; }
+.fn-ticket::after { right: -10px; }
+
+/* ---------- Auth pages ---------- */
+.fn-auth-wrap {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top left, var(--fn-paper-dark), var(--fn-paper) 60%);
+}
+.fn-auth-card {
+  max-width: 420px;
+  width: 100%;
+  padding: 2.25rem;
+}
+
+/* ---------- Misc ---------- */
+.fn-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.75rem;
+  color: var(--fn-gold);
+  font-weight: 700;
+}
+
+.fn-section {
+  padding: 2.5rem 0;
+}
+
+.fn-hero {
+  background: linear-gradient(135deg, var(--fn-pine) 0%, var(--fn-pine-dark) 100%);
+  color: var(--fn-white);
+  padding: 3.5rem 0;
+}
+.fn-hero h1 {
+  color: var(--fn-white);
+}
+
+.form-control:focus {
+  border-color: var(--fn-gold);
+  box-shadow: 0 0 0 0.2rem rgba(201, 152, 47, 0.25);
+}
